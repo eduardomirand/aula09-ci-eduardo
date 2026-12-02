@@ -26,7 +26,7 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          python -m pytest -q --cov=ticket_pipeline --cov-report=term-missing --cov-fail-under=50
+          python -m pytest -q --cov=ticket_pipeline --cov-report=term-missing --cov-fail-under=70
 
       # TODO: Add a step here that runs the pipeline end-to-end on orders.csv,
       # so the CI logs show the sales summary (and the job fails if the data is bad).

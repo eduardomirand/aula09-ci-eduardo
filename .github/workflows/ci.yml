@@ -28,5 +28,5 @@ jobs:
         run: |
           python -m pytest -q --cov=ticket_pipeline --cov-report=term-missing --cov-fail-under=70
 
-      # TODO: Add a step here that runs the pipeline end-to-end on orders.csv,
-      # so the CI logs show the sales summary (and the job fails if the data is bad).
+      - name: Run pipeline on orders.csv
+        run: python ticket_pipeline.py orders.csv

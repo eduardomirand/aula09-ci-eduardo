@@ -8,16 +8,14 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
+      - name: Show Python
+        run: python3 --version
 
       - name: Install dependencies
         run: |
@@ -28,5 +26,5 @@ jobs:
         run: |
           python -m pytest -q --cov=ticket_pipeline --cov-report=term-missing --cov-fail-under=70
 
-      # TODO: Add a step here that runs the pipeline end-to-end on orders.csv,
-      # so the CI logs show the sales summary (and the job fails if the data is bad).
+      - name: Run pipeline on orders.csv
+        run: python ticket_pipeline.py orders.csv
